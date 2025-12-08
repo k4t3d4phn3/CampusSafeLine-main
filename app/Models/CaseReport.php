@@ -26,6 +26,9 @@ protected $keyType = 'string';
         'assigned_officer_id',
         'status',
         'internal_notes',
+        'resolution_notes',
+    'resolved_at',
+    'resolved_by',
     ];
 
     protected $casts = [

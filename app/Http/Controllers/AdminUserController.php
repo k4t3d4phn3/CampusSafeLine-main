@@ -38,7 +38,7 @@ public function store(Request $request)
             'max:255',
             Rule::unique('users'), 
         ],
-        'role' => ['required', Rule::in(['officer'])], 
+        'role' => ['required', Rule::in(['officer','admin'])], 
         'is_active' => 'required|boolean',
         'password' => 'required|string|min:8|confirmed', 
     ]);

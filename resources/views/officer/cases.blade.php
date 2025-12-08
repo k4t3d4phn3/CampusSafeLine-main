@@ -80,19 +80,19 @@
             <p><span class="font-medium text-gray-800">Reported:</span> {{ $case->created_at->format('M d, Y') }}</p>
             </div>
 <!-- Action Buttons -->
-<div class="mt-4 flex gap-2">
+<div class="mt-4 flex gap-4">
 
+  <!-- Resolve Case -->
+     <a href="{{ route('officer.cases.resolve', ['case' => $case->case_id]) }}"
+        class="flex-1 text-center px-3 py-2 text-sm font-medium rounded-md bg-indigo-600 text-white hover:bg-indigo-700 transition">
+        Resolve
+    </a>
     <!-- View Case -->
     <a href="{{ route('officer.cases.showCase', ['case' => $case->case_id]) }}"
         class="flex-1 text-center px-3 py-2 text-sm font-medium rounded-md bg-indigo-600 text-white hover:bg-indigo-700 transition">
         View Case
     </a>
 
-    <!-- Resolve Case -->
-    <a href="{{ route('officer.cases.resolve', ['case' => $case->case_id]) }}"
-        class="flex-1 text-center px-3 py-2 text-sm font-medium rounded-md bg-green-600 text-white hover:bg-black-700 transition">
-        Resolve Case
-    </a>
 
 </div>
 

@@ -193,44 +193,33 @@ public function resolve($caseId)
 /**
  * Submit Case Resolution
  */
-public function resolveSubmit(Request $request, $caseId)
+public function resolveSubmit(Request $request, $case_id)
 {
     $request->validate([
-        'resolution_notes' => 'required|string|max:2000',
+        'resolution_type' => 'required|string',
+        'resolution_notes' => 'required|string',
+        'evidence' => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:2048',
     ]);
 
-    $case = CaseReport::findOrFail($caseId);
+    $case = CaseReport::findOrFail($case_id);
 
-    if ($case->assigned_officer_id !== Auth::id()) {
-        abort(403, 'Unauthorized action.');
+    // Handle evidence upload
+    $evidencePath = null;
+    if ($request->hasFile('evidence')) {
+        $evidencePath = $request->file('evidence')->store('evidence', 'public');
     }
 
-    DB::beginTransaction();
-
-    try {
-        $case->status = 'resolved';
-        $case->resolution_notes = $request->resolution_notes;
-        $case->resolved_at = now();
-        $case->save();
-
-        // Log message for the system/communications
-        Message::create([
-            'case_report_id' => $case->id,
-            'sender_id'      => Auth::id(),
-            'message'        => "Case resolved by officer. Notes: " . $request->resolution_notes,
-            'is_internal'    => true,
-        ]);
-
-        DB::commit();
-
-    } catch (\Throwable $e) {
-        DB::rollBack();
-        return back()->withErrors(['error' => 'Failed to resolve case.']);
-    }
+    // Update case
+    $case->update([
+        'resolution_type' => $request->resolution_type,
+        'resolution_notes' => $request->resolution_notes,
+        'evidence' => $evidencePath,
+        'status' => 'Resolved',
+        'resolved_at' => now(),
+    ]);
 
     return redirect()
-        ->route('officer.cases.showCase', $caseId)
-        ->with('success', 'Case successfully resolved.');
+        ->route('officer.cases.showCase', $case_id)
+        ->with('success', 'Case has been successfully resolved.');
 }
-
 }

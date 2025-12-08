@@ -45,35 +45,6 @@
                 </div>
             </div>
 
-            <!-- Notification Settings -->
-            <div class="bg-white shadow sm:rounded-lg mb-6">
-                <div class="px-4 py-5 sm:p-6">
-                    <h3 class="text-lg leading-6 font-medium text-gray-900 mb-4">Notification Settings</h3>
-
-                    <div class="space-y-4">
-                        <div class="flex items-start">
-                            <div class="flex items-center h-5">
-                                <input id="email_new_report" name="email_new_report" type="checkbox" class="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded" {{ old('email_new_report', $settings['email_new_report'] ?? true) ? 'checked' : '' }}>
-                            </div>
-                            <div class="ml-3 text-sm">
-                                <label for="email_new_report" class="font-medium text-gray-700">New Report Notifications</label>
-                                <p class="text-gray-500">Receive email notifications when new reports are submitted.</p>
-                            </div>
-                        </div>
-
-                        <div class="flex items-start">
-                            <div class="flex items-center h-5">
-                                <input id="email_status_update" name="email_status_update" type="checkbox" class="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded" {{ old('email_status_update', $settings['email_status_update'] ?? true) ? 'checked' : '' }}>
-                            </div>
-                            <div class="ml-3 text-sm">
-                                <label for="email_status_update" class="font-medium text-gray-700">Status Update Notifications</label>
-                                <p class="text-gray-500">Receive notifications when case statuses are updated.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
             <!-- Security Settings -->
             <div class="bg-white shadow sm:rounded-lg mb-6">
                 <div class="px-4 py-5 sm:p-6">

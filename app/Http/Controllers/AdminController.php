@@ -21,14 +21,14 @@ class AdminController extends Controller
             ->orderBy('created_at', 'desc')
             ->take(10)
             ->get();
+$casesPerMonth = CaseReport::selectRaw(
+        'MONTH(created_at) as month, CAST(COUNT(*) AS UNSIGNED) as total'
+    )
+    ->whereYear('created_at', now()->year)
+    ->groupBy('month')
+    ->orderBy('month')
+    ->get();
 
-        $casesPerMonth = CaseReport::selectRaw(
-                'MONTH(incident_date) as month, CAST(COUNT(*) AS UNSIGNED) as total'
-            )
-            ->whereYear('incident_date', now()->year)
-            ->groupBy('month')
-            ->orderBy('month')
-            ->get();
 
         $chartMonths = [];
         $chartData = [];
